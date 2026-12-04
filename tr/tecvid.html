@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecvid Dersliği & Atölyesi | Eslem Nur</title>
+<style>
+/* Sitenize eklerken :root bloklarını SİLİN — global CSS'iniz değişkenleri sağlar. */
+:root{--primary-color:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;--bg-color:#FFF9F9;--card-bg:#FFFFFF;--card-secondary:#FDF5F5;--text-primary:#4E342E;--text-secondary:#8D6E63;--text-muted:#A89080;--border-color:#F0E6E6;--note-bg:#FFF0F5;--error-bg:#FFE6E6;--error-color:#D32F2F;--success-bg:#E8F5E9;--success-color:#388E3C;--shadow-md:0 4px 15px rgba(183,110,121,.15);--shadow-lg:0 8px 25px rgba(183,110,121,.2);--radius-sm:8px;--radius-md:16px;--radius-lg:20px;--spacing-xs:.5rem;--spacing-sm:1rem;--spacing-md:1.5rem;--spacing-lg:2rem;--transition-base:.3s ease}
+[data-theme="dark"]{--primary-color:#CC8E98;--primary-dark:#A06872;--primary-light:#E0A4AC;--bg-color:#0D0D0D;--card-bg:#1A1A1A;--card-secondary:#222222;--text-primary:#F5F5F0;--text-secondary:#B0B0B0;--text-muted:#808080;--border-color:#2A2A2A;--note-bg:#252525;--error-bg:#4A1919;--success-bg:#1A3820}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg-color);color:var(--text-primary);line-height:1.7;min-height:100vh}
+.app{max-width:1050px;margin:0 auto;padding:var(--spacing-md)}
+.app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--spacing-sm);margin-bottom:var(--spacing-md)}
+.app-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.2rem);background:linear-gradient(90deg,var(--primary-color),var(--primary-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.theme-toggle{background:transparent;border:2px solid var(--border-color);color:var(--text-primary);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition-base)}
+.theme-toggle:hover{background:var(--note-bg);border-color:var(--primary-color)}
+.card{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);border:1px solid var(--border-color);padding:var(--spacing-md);margin-bottom:var(--spacing-md)}
+.card h2{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--primary-color);margin-bottom:var(--spacing-sm)}
+.section-description{text-align:center;max-width:720px;margin:0 auto 24px;color:var(--text-secondary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:30px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;min-height:44px;transition:all var(--transition-base)}
+.btn-primary{background:var(--primary-color);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-outline{background:transparent;color:var(--primary-color);border:2px solid var(--primary-color)}
+.btn-outline:hover{background:var(--primary-color);color:#fff}
+.btn-group{display:flex;gap:var(--spacing-xs);flex-wrap:wrap;justify-content:center}
+.tab-controls{display:flex;gap:var(--spacing-xs);margin-bottom:var(--spacing-md);flex-wrap:wrap}
+.tab-btn{padding:10px 18px;border:2px solid var(--border-color);background:transparent;color:var(--text-secondary);border-radius:25px;cursor:pointer;font-weight:600;font-size:.9rem;min-height:44px;transition:all var(--transition-base)}
+.tab-btn:hover:not(.active){background:var(--note-bg);color:var(--primary-color);border-color:var(--primary-color)}
+.tab-btn.active{background:var(--primary-color);color:#fff;border-color:var(--primary-color)}
+.tab-panel{display:none;animation:fadeIn .3s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:var(--spacing-sm)}
+.lesson-card{background:var(--card-bg);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:var(--spacing-sm);cursor:pointer;transition:all var(--transition-base);display:flex;flex-direction:column;gap:6px}
+.lesson-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary-color)}
+.lesson-card .l-emoji{font-size:1.6rem}
+.lesson-card .l-title{font-weight:700;color:var(--primary-color)}
+.lesson-card .l-cat{font-size:.75rem;color:var(--text-muted)}
+.lesson-card .l-progress{font-size:.8rem;font-weight:600;color:var(--success-color)}
+.lesson-card.l-done{border-color:var(--success-color)}
+.crumb{font-size:.85rem;color:var(--text-muted);cursor:pointer;margin-bottom:var(--spacing-sm)}
+.crumb:hover{color:var(--primary-color)}
+.lesson-pane{display:none}
+.lesson-pane.active{display:block}
+.summary-box{background:var(--card-secondary);border:1px solid var(--border-color);border-left:4px solid var(--primary-color);border-radius:var(--radius-sm);padding:var(--spacing-sm) var(--spacing-md);margin:var(--spacing-sm) 0}
+.summary-box ul{list-style:none}
+.summary-box li{padding-left:22px;position:relative;color:var(--text-secondary);font-size:.95rem;margin-bottom:6px}
+.summary-box li::before{content:'•';color:var(--primary-color);position:absolute;left:6px;font-weight:700}
+.flipbook-btn{display:inline-flex;align-items:center;gap:8px;margin:var(--spacing-xs) 0 var(--spacing-sm)}
+.ayah{font-family:'Scheherazade New','Amiri',serif;font-size:clamp(1.5rem,4vw,2.1rem);direction:rtl;text-align:center;line-height:2.3;color:var(--text-primary);margin:var(--spacing-sm) 0}
+.ayah .target{color:var(--primary-color);font-weight:700;border-bottom:3px solid var(--primary-light)}
+.ayah .correct{background:var(--success-bg);color:var(--success-color);border-radius:4px;padding:0 4px}
+.ayah .wrong{background:var(--error-bg);color:var(--error-color);border-radius:4px;padding:0 4px}
+.option-btn{padding:12px 18px;border:2px solid var(--border-color);background:var(--card-secondary);color:var(--text-primary);border-radius:var(--radius-sm);cursor:pointer;font-size:.95rem;font-weight:600;min-height:48px;transition:all var(--transition-base);flex:1 1 150px}
+.option-btn:hover{border-color:var(--primary-color);background:var(--note-bg)}
+.option-btn.correct{background:var(--success-bg);border-color:var(--success-color);color:var(--success-color)}
+.option-btn.wrong{background:var(--error-bg);border-color:var(--error-color);color:var(--error-color)}
+.feedback{margin-top:var(--spacing-sm);padding:12px 16px;border-radius:var(--radius-sm);font-weight:600;text-align:center;display:none}
+.feedback.show{display:block}
+.feedback.success{background:var(--success-bg);color:var(--success-color)}
+.feedback.error{background:var(--error-bg);color:var(--error-color)}
+.score-strip{display:flex;gap:var(--spacing-sm);justify-content:center;flex-wrap:wrap;margin-bottom:var(--spacing-sm)}
+.stat-chip{background:var(--card-secondary);border:1px solid var(--border-color);border-radius:20px;padding:6px 16px;font-size:.85rem;font-weight:600;color:var(--text-secondary)}
+.stat-chip b{color:var(--primary-color)}
+.q-progress{font-size:.85rem;color:var(--text-muted);text-align:center}
+.hidden{display:none!important}
+.makhraj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--spacing-sm)}
+.makhraj-card{background:var(--card-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:var(--spacing-sm);cursor:pointer;transition:all var(--transition-base)}
+.makhraj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--primary-color)}
+.makhraj-card .letters{font-family:'Scheherazade New',serif;font-size:1.8rem;direction:rtl;color:var(--primary-color);text-align:center}
+.makhraj-card .region{font-size:.9rem;color:var(--text-secondary);text-align:center;margin-top:6px}
+.mouth-map{display:flex;justify-content:center;margin:var(--spacing-sm) 0}
+.zone-info{text-align:center;font-weight:600;color:var(--primary-color);min-height:1.6em}
+.zone.hot{fill:var(--note-bg);cursor:pointer;transition:all .2s ease}
+.zone.hot:hover{fill:var(--primary-light);opacity:.85}
+.zone-label{font-size:11px;fill:var(--text-secondary);pointer-events:none}
+.metronome-lamp{width:70px;height:70px;border-radius:50%;background:var(--card-secondary);border:3px solid var(--border-color);margin:var(--spacing-sm) auto;transition:background .12s ease,border-color .12s ease}
+.metronome-lamp.on{background:var(--primary-color);border-color:var(--primary-dark)}
+.madd-display{text-align:center;font-size:2.2rem;font-weight:800;color:var(--primary-color);min-height:1.4em}
+.slider-row{display:flex;align-items:center;gap:var(--spacing-sm);margin:var(--spacing-sm) 0}
+.slider-row label{font-weight:600;font-size:.9rem;white-space:nowrap}
+.slider-row input[type=range]{flex:1;accent-color:var(--primary-color)}
+.slider-row output{font-weight:700;color:var(--primary-color);min-width:56px;text-align:right}
+.audio-note{font-size:.82rem;color:var(--text-muted);text-align:center;margin-top:6px}
+.rec-status{font-weight:600;text-align:center;min-height:1.5em;color:var(--text-secondary)}
+audio{width:100%;margin-top:var(--spacing-sm)}
+.error-log-entry{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-sm);background:var(--card-secondary);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:8px;flex-wrap:wrap}
+.error-log-entry .rule{font-weight:700;color:var(--error-color)}
+.tag{background:var(--note-bg);color:var(--primary-color);border-radius:12px;padding:2px 10px;font-size:.75rem;font-weight:600}
+.delete-btn{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.1rem}
+.delete-btn:hover{color:var(--error-color)}
+.progress-bar{height:10px;background:var(--card-secondary);border-radius:6px;overflow:hidden;border:1px solid var(--border-color)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary-color),var(--primary-dark));border-radius:6px;transition:width .5s ease}
+.badges-grid{display:flex;gap:var(--spacing-sm);flex-wrap:wrap;justify-content:center}
+.badge-item{text-align:center;width:110px;opacity:.35;filter:grayscale(1);transition:all var(--transition-base)}
+.badge-item.earned{opacity:1;filter:none}
+.badge-item .emoji{font-size:2.2rem}
+.badge-item .name{font-size:.78rem;font-weight:600;color:var(--text-secondary)}
+footer{border-top:1px solid var(--border-color);margin-top:var(--spacing-lg);padding-top:var(--spacing-md);text-align:center;font-size:.85rem;color:var(--text-muted)}
+@media(max-width:600px){.app{padding:var(--spacing-sm)}.option-btn{flex:1 1 100%}.tab-btn{flex:1 1 45%;padding:8px 10px;font-size:.82rem}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="app-header">
+    <h1>✿ Tecvid Dersliği &amp; Atölyesi</h1>
+    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">🌙</button>
+</header>
+
+<div class="tab-controls" role="tablist">
+    <button class="tab-btn active" data-tab="lessons" role="tab">📚 Dersler</button>
+    <button class="tab-btn" data-tab="rules" role="tab">📖 Kural Tanıma</button>
+    <button class="tab-btn" data-tab="makhraj" role="tab">👄 Mahraj Ustası</button>
+    <button class="tab-btn" data-tab="madd" role="tab">⏱️ Medd Sayacı</button>
+    <button class="tab-btn" data-tab="rec" role="tab">🎙️ Sesli Pratik</button>
+    <button class="tab-btn" data-tab="log" role="tab">📋 Günlük & İlerleme</button>
+</div>
+
+<!-- ===== DERSLER ===== -->
+<section class="tab-panel active" id="panel-lessons">
+    <div id="homeView">
+        <div class="card">
+            <h2 style="text-align:center">Dersleri Seçin</h2>
+            <p class="section-description">Her derste önce kural özetini okuyun, sonra o konuya özel etkinliklerle pekiştirin. Dersi tamamladıkça işaretlenir.</p>
+            <div class="lessons-grid" id="lessonsGrid"></div>
+        </div>
+    </div>
+    <div class="lesson-pane" id="lessonPane">
+        <div class="crumb" id="backHome">← Tüm dersler</div>
+        <div class="card">
+            <h2 id="lvTitle"></h2>
+            <a class="btn btn-outline flipbook-btn" id="flipbookLink" target="_blank" rel="noopener">📘 Özet Notlarım (FlipBook)</a>
+            <div class="summary-box" id="lvSummary"></div>
+            <div class="btn-group" style="margin-top:var(--spacing-sm)">
+                <button class="btn btn-primary" id="startActivity">✏️ Etkinliğe Geç</button>
+            </div>
+        </div>
+        <div class="card hidden" id="activityCard">
+            <h2 id="actTitle">Etkinlik</h2>
+            <div class="score-strip">
+                <span class="stat-chip">✅ Doğru: <b id="aCorrect">0</b></span>
+                <span class="stat-chip">❌ Hata: <b id="aWrong">0</b></span>
+                <span class="stat-chip">📄 Soru: <b id="aPos">1/0</b></span>
+            </div>
+            <p class="q-progress" id="qPrompt"></p>
+            <div class="ayah" id="qAyah"></div>
+            <div class="btn-group" id="qOptions"></div>
+            <div class="feedback" id="qFeedback"></div>
+            <div class="btn-group" style="margin-top:var(--spacing-sm)">
+                <button class="btn btn-primary hidden" id="nextQ">Sonraki Soru →</button>
+                <button class="btn btn-outline" id="endActivity">🏁 Dersi Bitir</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== KURAL TANIMA ===== -->
+<section class="tab-panel" id="panel-rules">
+    <div class="card">
+        <h2>Kural Tanıma Alıştırması</h2>
+        <div class="score-strip">
+            <span class="stat-chip">✅ Doğru: <b id="rCorrect">0</b></span>
+            <span class="stat-chip">❌ Hata: <b id="rWrong">0</b></span>
+            <span class="stat-chip">🔥 Seri: <b id="rStreak">0</b></span>
+        </div>
+        <div class="ayah" id="ruleAyah"></div>
+        <p style="text-align:center;font-size:.9rem;color:var(--text-secondary)" id="ruleHint"></p>
+        <div class="btn-group" id="ruleOptions" style="margin-top:var(--spacing-sm)"></div>
+        <div class="feedback" id="ruleFeedback"></div>
+        <div class="btn-group" style="margin-top:var(--spacing-sm)">
+            <button class="btn btn-primary" id="nextRule">Sonraki Soru →</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MAHRAJ ===== -->
+<section class="tab-panel" id="panel-makhraj">
+    <div class="card">
+        <h2>Harf Çıkış Noktaları (Mahâric)</h2>
+        <p style="color:var(--text-secondary);font-size:.92rem">Bir bölgeye tıklayın; o bölgeden çıkan harfler ve açıklama görünür.</p>
+        <div class="mouth-map">
+            <svg width="320" height="220" viewBox="0 0 320 220" aria-label="Ağız şeması">
+                <ellipse cx="160" cy="115" rx="140" ry="95" fill="var(--card-secondary)" stroke="var(--border-color)" stroke-width="2"/>
+                <path d="M30,150 Q80,170 160,172 Q240,170 290,150" fill="none" stroke="var(--text-muted)" stroke-width="2"/>
+                <text x="160" y="198" text-anchor="middle" class="zone-label">Alt çene / dil ucu bölgesi</text>
+                <rect class="zone hot" data-zone="jawf" x="145" y="35" width="30" height="26" rx="8"/>
+                <text x="160" y="53" text-anchor="middle" class="zone-label">جوف</text>
+                <rect class="zone hot" data-zone="halq" x="120" y="68" width="80" height="22" rx="8"/>
+                <text x="160" y="84" text-anchor="middle" class="zone-label">حلق</text>
+                <rect class="zone hot" data-zone="lisan" x="80" y="98" width="160" height="22" rx="8"/>
+                <text x="160" y="114" text-anchor="middle" class="zone-label">لسان</text>
+                <rect class="zone hot" data-zone="shafawi" x="95" y="128" width="130" height="22" rx="8"/>
+                <text x="160" y="144" text-anchor="middle" class="zone-label">شفتان</text>
+                <rect class="zone hot" data-zone="khaysum" x="130" y="158" width="60" height="18" rx="8"/>
+                <text x="160" y="172" text-anchor="middle" class="zone-label">خيشوم</text>
+            </svg>
+        </div>
+        <div class="zone-info" id="zoneInfo">Yukarıdaki haritadan bir bölge seçin…</div>
+        <div class="makhraj-grid" id="makhrajGrid" style="margin-top:var(--spacing-sm)"></div>
+    </div>
+</section>
+
+<!-- ===== MEDD SAYACI ===== -->
+<section class="tab-panel" id="panel-madd">
+    <div class="card">
+        <h2>Medd (Uzatma) Metronomu</h2>
+        <div class="metronome-lamp" id="maddLamp"></div>
+        <div class="madd-display" id="maddCount">—</div>
+        <div class="slider-row">
+            <label for="tempo">Tempo</label>
+            <input type="range" id="tempo" min="40" max="120" value="60" step="5">
+            <output id="tempoVal">60 bpm</output>
+        </div>
+        <div class="slider-row">
+            <label for="maddLen">Uzatma (hareke)</label>
+            <input type="range" id="maddLen" min="2" max="6" value="4" step="1">
+            <output id="maddLenVal">4 hareke</output>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-primary" id="maddStart">▶ Başlat</button>
+            <button class="btn btn-outline" id="maddStop">■ Durdur</button>
+        </div>
+        <p class="audio-note">Örnek: قَامَ (medd-i tabii, 2 hareke) · جَاءَ (medd-i vacip, 4-5 hareke). Tempoyu yavaş tutup ritmi tutturmayı çalışın.</p>
+    </div>
+</section>
+
+<!-- ===== SESLİ PRATİK ===== -->
+<section class="tab-panel" id="panel-rec">
+    <div class="card">
+        <h2>Sesli Pratik & Kayıt</h2>
+        <div class="ayah" id="recAyah"></div>
+        <div class="btn-group">
+            <button class="btn btn-outline" id="pickAyah">🔄 Ayeti Değiştir</button>
+            <button class="btn btn-primary" id="recStart">🎙️ Kayda Başla</button>
+            <button class="btn btn-outline" id="recStop" disabled>⏹️ Bitir</button>
+        </div>
+        <p class="rec-status" id="recStatus">Mikrofon izni verilince kayıt başlayabilir.</p>
+        <audio id="recPlayback" controls style="display:none"></audio>
+        <p class="audio-note">Kaydınızı dinleyip kendi okuyuşunuzu kontrol edin veya dosyayı hocanızla paylaşın. (Sunucuya hiçbir ses gönderilmez; her şey tarayıcınızda kalır.)</p>
+    </div>
+</section>
+
+<!-- ===== GÜNLÜK & İLERLEME ===== -->
+<section class="tab-panel" id="panel-log">
+    <div class="card">
+        <h2>Hata Günlüğü</h2>
+        <p style="color:var(--text-secondary);font-size:.92rem;margin-bottom:var(--spacing-sm)">Hocanızla çalışırken yaptığınız hataları etiketleyin; uygulama en sık tekrarlananları öne çıkarır.</p>
+        <div class="slider-row" style="flex-wrap:wrap">
+            <select id="logRule" style="flex:1;min-width:180px">
+                <option value="Medd tabii">Medd-i tabii (2 hareke)</option>
+                <option value="Medd farz">Medd-i vacip / lâzım (4-6)</option>
+                <option value="İzhar">İzhar</option>
+                <option value="İdgam">İdgam</option>
+                <option value="İklab">İklab</option>
+                <option value="İhfa">İhfa</option>
+                <option value="Kalın okuma">Harfi kalın okuma (tafhîm)</option>
+                <option value="İnce okuma">Harfi ince okuma (terkîk)</option>
+                <option value="Gunnah">Gunnah (buruna vurgu)</option>
+                <option value="Mahraj">Mahraj hatası (yanlış çıkış)</option>
+            </select>
+            <input type="text" id="logNote" placeholder="Not (isteğe bağlı)" style="flex:1;min-width:150px">
+            <button class="btn btn-primary" id="logAdd">+ Ekle</button>
+        </div>
+        <div id="logList"></div>
+        <div class="btn-group" style="margin-top:var(--spacing-sm)">
+            <button class="btn btn-outline" id="logClear">🗑️ Günlüğü Temizle</button>
+        </div>
+    </div>
+    <div class="card">
+        <h2>İlerleme</h2>
+        <div class="score-strip">
+            <span class="stat-chip">📚 Tamamlanan ders: <b id="pLessons">0</b></span>
+            <span class="stat-chip">🎯 Toplam doğru: <b id="pTotal">0</b></span>
+            <span class="stat-chip">🏅 Kazanılan rozet: <b id="pBadges">0/6</b></span>
+        </div>
+        <div class="progress-bar" style="margin:var(--spacing-sm) 0"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+</section>
+
+<footer>Eslem Nur Çetin | İlim ve Kod — Tecvid Dersliği &amp; Atölyesi · Veriler tarayıcınızda saklanır</footer>
+</div>
+
+<script>
+"use strict";
+
+const FLIPBOOK_URL = "https://heyzine.com/flip-book/d847a03603.html";
+
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const store={
+    get:(k,d)=>{try{return JSON.parse(localStorage.getItem("tecvid_"+k))??d}catch(e){return d}},
+    set:(k,v)=>localStorage.setItem("tecvid_"+k,JSON.stringify(v))
+};
+
+/* ---------- TEMA ---------- */
+const savedTheme=store.get("theme",null)||localStorage.getItem("theme");
+if(savedTheme==="dark")document.documentElement.setAttribute("data-theme","dark");
+function syncThemeIcon(){$("#themeToggle").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙"}
+syncThemeIcon();
+$("#themeToggle").addEventListener("click",()=>{
+    const dark=document.documentElement.getAttribute("data-theme")==="dark";
+    document.documentElement.setAttribute("data-theme",dark?"light":"dark");
+    store.set("theme",dark?"light":"dark");localStorage.setItem("theme",dark?"light":"dark");
+    syncThemeIcon();
+});
+
+/* ---------- SEKMELER ---------- */
+$$(".tab-btn").forEach(btn=>btn.addEventListener("click",()=>{
+    $$(".tab-btn").forEach(b=>b.classList.remove("active"));
+    $$(".tab-panel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    $("#panel-"+btn.dataset.tab).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+/* ---------- HATA GÜNLÜĞÜ (iki test motoru da kullanır, önce tanımlı) ---------- */
+let logs=store.get("logs",[]);
+function addAutoLog(rule,note){
+    logs.push({rule:rule,note:note,ts:Date.now()});
+    store.set("logs",logs);renderLogs();
+}
+function renderLogs(){
+    const list=$("#logList");list.innerHTML="";
+    if(!logs.length){list.innerHTML='<p style="text-align:center;color:var(--text-muted);font-size:.9rem">Henüz kayıt yok.</p>';return}
+    const freq={};logs.forEach(l=>freq[l.rule]=(freq[l.rule]||0)+1);
+    const sorted=[...logs].sort((a,b)=>freq[b.rule]-freq[a.rule]);
+    sorted.forEach(l=>{
+        const d=document.createElement("div");d.className="error-log-entry";
+        const info=document.createElement("span");
+        info.innerHTML='<span class="rule"></span> <span class="tag"></span> <span class="tag"></span>';
+        info.firstChild.textContent=l.rule;
+        info.children[1].textContent=new Date(l.ts).toLocaleDateString("tr-TR");
+        info.children[2].textContent=freq[l.rule]+"× tekrar";
+        if(l.note){const em=document.createElement("em");em.style.cssText="color:var(--text-secondary);font-size:.85rem";em.textContent=" "+l.note;info.appendChild(em)}
+        const del=document.createElement("button");del.className="delete-btn";del.textContent="✕";
+        del.onclick=()=>{logs.splice(logs.indexOf(l),1);store.set("logs",logs);renderLogs()};
+        d.appendChild(info);d.appendChild(del);list.appendChild(d);
+    });
+}
+$("#logAdd").addEventListener("click",()=>{
+    const rule=$("#logRule").value,note=$("#logNote").value.trim();
+    logs.push({rule:rule,note:note,ts:Date.now()});
+    store.set("logs",logs);$("#logNote").value="";renderLogs();
+});
+$("#logClear").addEventListener("click",()=>{logs=[];store.set("logs",logs);renderLogs()});
+
+/* ================= DERS VERİSİ ================= */
+const LESSONS=[
+{cat:"Medd (Uzatma) Konuları",id:"tabii",emoji:"🟢",title:"Medd-i Tabii (Asli Med)",
+ summary:"<ul><li>Med harfleri: <b>elif (ا)</b> — öncesinde fetha; <b>vav sâkin (و)</b> — öncesinde ötre; <b>ya sâkin (ي)</b> — öncesinde üstre.</li><li>Sonrasında ne hamze ne şedde/sükun vardır.</li><li><b>2 hareke</b> okunur; uzatma azaltılırsa/çoğaltılırsa hata olur.</li></ul>",
+ questions:[
+ {q:"Vurgulu uzatma kaç harekedir ve nedir?",text:"قُلْ ⟪هُوَ⟫ ٱللَّهُ أَحَدٌ",options:["2 hareke — Medd-i tabii","4 hareke — Medd-i munfasıl","6 hareke — Medd-i lâzım","4 hareke — Medd-i lîn"],answer:0,why:"Vav sâkin öncesinde ötre var; hamze/şedde yok → 2 hareke tabii med."},
+ {q:"Vurgulu harfin uzatma miktarı nedir?",text:"يَقُولُونَ ⟪فِي⟫ عَامٍ",options:["2 hareke","4-5 hareke","6 hareke","Uzatılmaz"],answer:0,why:"Ya sâkin + üstre, sonrasında hamze yok → medd-i tabii, 2 hareke."}]},
+
+{cat:"Medd (Uzatma) Konuları",id:"muttasil",emoji:"🔗",title:"Medd-i Muttasıl",
+ summary:"<ul><li>Bir kelime içinde <b>med harfinden hemen sonra hamze</b> gelir (aynı kelimede).</li><li>Hemze ile med harfi arada bir harf olmadan bitişiktir.</li><li><b>4-5 hareke</b> okunur; kısa okunmak <b>vâcıb bozulur</b>.</li></ul>",
+ questions:[
+ {q:"Vurgulu uzatmanın türü ve miktarı?",text:"جَاءَ ⟪سَمِيعٌ⟫ عَلِيمٌ",options:["Muttasıl — 4-5 hareke","Munfasıl — 4-5 hareke","Tabii — 2 hareke","Lâzım — 6 hareke"],answer:0,why:"Kelimede elif (med) sonrası aynı kelimede hamze → muttasıl, vacip."},
+ {q:"Vurgulu kısım nasıl okunur?",text:"الْمُهْتَدِينَ ⟪ضَاؤُّهُمْ⟫",options:["2 hareke tabii med","4-5 hareke muttasıl","6 hareke lâzım","Hiç uzatılmaz"],answer:1,why:"Elif sonrasında aynı kelimede hamze → medd-i muttasıl, 4-5 hareke."}]},
+
+{cat:"Medd (Uzatma) Konuları",id:"munfasil",emoji:"✂️",title:"Medd-i Munfasıl",
+ summary:"<ul><li><b>Med harfi bir kelimenin sonunda</b>, <b>hamze ise hemen sonraki kelimenin başında</b> olur.</li><li>Med harfi ile hamze arasında <b>ayet sonu durulmazsa</b> uzatılır.</li><li><b>4-5 hareke</b> okunur; kısa okumak câiz derecesini bozulur (mecazi muttasıl da denir).</li></ul>",
+ questions:[
+ {q:"Vurgulu uzatma türü nedir?",text:"يَا ⟪أَيُّهَا⟫ ٱلَّذِينَ آمَنُوا",options:["Munfasıl — med harfli kelime bitiyor, hamze yeni kelimede","Muttasıl — aynı kelimede hamze","Tabii — 2 hareke","Lîn — 4-5 hareke"],answer:0,why:"يَا kelimesindeki elif ile أَيُّهَا kelimesindeki hamze ayrı kelimelerde → munfasıl."},
+ {q:"İyâ (إِيَّا) kelimesinin sonundaki uzatma hangi türdür?",text:"إِيَّا ⟪نَعْبُدُ⟫ وَإِيَّاكَ",options:["Munfasıl — kelime sonu elif + yeni kelimede hamze","Muttasıl","Tabii","Uzatma yoktur"],answer:0,why:"إِيَّا ile نَعْبُدُ ayrı kelimelerde; ara durulmazsa 4-5 hareke munfasıl med yapılır."}]},
+
+{cat:"Medd (Uzatma) Konuları",id:"lin",emoji:"🌊",title:"Medd-i Lîn",
+ summary:"<ul><li><b>Vav/ya sâkin, öncesinde fetha</b> (lîn harfi), <b>sonrasında hamze</b> gelir.</li><li>Hamze <b>ayrı kelimede</b> bulunur.</li><li><b>4-5 hareke (vacip)</b> ya da <b>2-4-6 (caiz)</b> okunur; kıraat farkı vardır.</li></ul>",
+ questions:[
+ {q:"Vurgulu uzatmanın türü ve miktarı?",text:"وَٱلْعَٰدِيَٰتِ ⟪ضَبْحًا⟫ فَٱلْمُورِيَٰتِ",options:["Lîn — 4-5 hareke","Tabii — 2 hareke","Muttasıl — 4-5","Ârız — 2-4-6"],answer:0,why:"Vav sâkin + fetha, sonra yeni kelimede hamze → medd-i lîn."},
+ {q:"Vurgulu kısımdaki uzatma türü?",text:"ٱلصَّوْتُ ⟪مُوسَوِّسٌ⟫",options:["Lîn","Muttasıl","Lâzım","Tabii"],answer:0,why:"Elif + fetha, vav sâkin, sonra hamzeli kelime → lîn türü uzatma."}]},
+
+{cat:"Medd (Uzatma) Konuları",id:"lazim",emoji:"⏳",title:"Medd-i Lâzım",
+ summary:"<ul><li>Med harfinden sonra <b>şeddeli harf</b> veya kelime içinde <b>sükun</b> gelir.</li><li>Her koşulda <b>6 hareke</b> okunur; kısaltmak vâcıbı bozulur.</li><li>Kelîmî (şeddeli kelime) / harfî türleri vardır.</li></ul>",
+ questions:[
+ {q:"Vurgulu uzatma kaç harekedir?",text:"عَالَمِينَ ⟪ضَالِّينَ⟫؟ حَاقَّةٌ",options:["6 hareke (lâzım)","4-5 hareke (muttasıl)","2 hareke (tabii)","2-4-6 (ârız)"],answer:0,why:"Elif sonrasında şeddeli harf → medd-i lâzım kelîmî, 6 hareke."},
+ {q:"Vurgulu kısım nasıl okunur?",text:"وَلَا ٱلضَّآلِّينَ",options:["2 hareke","4-5 hareke","6 hareke","Uzatılmaz"],answer:2,why:"Şeddeli harf öncesi med harfi → lâzım med, 6 hareke."}]},
+
+{cat:"Medd (Uzatma) Konuları",id:"ariz",emoji:"⏸️",title:"Medd-i Ârız (Vakıf Meddi)",
+ summary:"<ul><li>Sadece <b>vakıf (durma)</b> halinde ortaya çıkar: kelime sonunda med harfi, <b>vakıf sükunu</b> üzerine.</li><li>2, 4 veya 6 hareke okunur (câiz derecesinde).</li><li>Devam edilirse uzatma yoktur, tabii okunur.</li></ul>",
+ questions:[
+ {q:"Ârız med ne zaman geçerlidir?",text:"نَسْتَعِينُ ⟪إِيَّاكَ⟫ (Vakıf halinde)",options:["Sadece durulan kelimede","Her zaman","Hiçbir zaman","Sadece şeddeli kelimede"],answer:0,why:"Ârız med vakıf (durma) şartına bağlıdır; devam edince ârız olmaz."},
+ {q:"Vakıf halinde ârız med kaç hareke olabilir?",text:"إِيَّاكَ ⟪نَعْبُدُ⟫ (نَعْبُدُ kelimesinde vakıf)",options:["2-4-6 hareke","Sadece 6","Sadece 2","Uzatılamaz"],answer:0,why:"Vakıf sükunu üzerine med harfi → ârız med; 2, 4 veya 6 hareke caizdir."}]},
+
+{cat:"Nun Sâkine & Tenvin Konuları",id:"izhar",emoji:"🔊",title:"İzhar (Zâhir Okuma)",
+ summary:"<ul><li>Nun-i sâkine veya tenvin + <b>izhar harfleri</b>: ء ه ع ح غ خ (6 boğaz harfi).</li><li>Nun <b>gizlenmeden, gunnahsız</b> açık okunur.</li></ul>",
+ questions:[
+ {q:"Vurgulu bölgede uygulanan kural?",text:"كَانَ ⟪حَقًّا عَلَيْنَا⟫",options:["İzhar — tenvin + ع (ayn)","İhfa — gizli okuma","İklab — b'ye dönüşüm","İdgam bigunnah"],answer:0,why:"Tenvin (ً) sonrası ع geliyor; ayn izhar harflerindendir → izhar."},
+ {q:"Vurgulu kısım hangi kuralla okunur?",text:"مِنْ ⟪أَنْعَٰمِ⟫ ٱللَّهِ",options:["İhfa","İzhar (hamze)","İdgam","İklab"],answer:1,why:"Nun-i sâkine + ء (hamze) → izhar; gunnah yoktur."}]},
+
+{cat:"Nun Sâkine & Tenvin Konuları",id:"ihfa",emoji:"🙈",title:"İhfa (Gizli Okuma)",
+ summary:"<ul><li>Nun-i sâkine/tenvin + <b>ihfa harfleri</b>: ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك (15 harf).</li><li>Nun <b>gizlenir</b>, nun sesi olmadan burundan (gunnahla) <b>2 hareke</b> okunur.</li></ul>",
+ questions:[
+ {q:"Vurgulu bölgede uygulanan kural?",text:"⟪أَنْتُمْ⟫ فِيهَا خَٰلِدُونَ",options:["İhfa — nun + ت gizli","İzhar","İklab","İdgam"],answer:0,why:"Nun-i sâkine + ت: ihfa harflerindendir → nun gizlenir, 2 hareke gunnah."},
+ {q:"Vurgulu kısım hangi kuralla okunur?",text:"وَمَا ⟪أَنْتَ⟫ عَلَيْهِم بِجَبَّارٍ",options:["İhfa","İzhar","İdgam bigunnah","İklab"],answer:0,why:"Nun-i sâkine + ت (ihfa harfi) → nun gizlenir, gunnahla 2 hareke okunur."}]},
+
+{cat:"Nun Sâkine & Tenvin Konuları",id:"idgam-bila",emoji:"➡️",title:"İdgam-ı Bilâ Gunnah",
+ summary:"<ul><li>Nun-i sâkine/tenvin + <b>ي ر م ل و</b> harflerinden biri → nun <i>yok</i> gibi, <b>gunnahsız</b> yapıştırılır.</li><li>Sadece bu 5 harfte idgam-ı bilâ gunnah uygulanır.</li></ul>",
+ questions:[
+ {q:"Vurgulu bölgedeki kural ve gunnah durumu?",text:"مِّن رَّبِّهِمْ ⟪مِن رَّبِّهِمْ⟫",options:["İdgam bilâ gunnah — r'ye gunnahsız yapışma","İdgam bigunnah","İzhar","İhfa"],answer:0,why:"Nun + ر: idgam bilâ gunnah, gunnah yoktur."},
+ {q:"Vurgulu kısım nasıl okunur?",text:"مِنۢ ⟪بَعْدِ⟫ وَصِيَّةٍ",options:["İdgam bilâ gunnah","İzhar","İklab","İhfa"],answer:2,why:"Tenvin + ب → iklab, idgam değildir; nun mîm'e döner."}]},
+
+{cat:"Nun Sâkine & Tenvin Konuları",id:"idgam-meal",emoji:"👃",title:"İdgam-ı Meâl Gunnah (Bigunnah)",
+ summary:"<ul><li>Nun-i sâkine/tenvin + <b>ي ن م و</b> harfleri (idgam harflerinin gunnahlıları).</li><li>Nun yok gibi yapıştırılır fakat <b>2 hareke gunnahla</b> okunur.</li></ul>",
+ questions:[
+ {q:"Vurgulu kısım hangi idgam çeşididir?",text:"فَمَن ⟪يَعْمَلْ⟫ مِثْقَالَ ذَرَّةٍ",options:["İdgam bigunnah — ي'ye gunnahla yapışma","İdgam bilâ gunnah","İzhar","İhfa"],answer:0,why:"Nun + ي: idgam bigunnah, 2 hareke gunnahla okunur."},
+ {q:"Vurgulu bölgede kural?",text:"مَنْ ⟪نَحْنُ⟫",options:["İdgam bigunnah (ن→ن aynı harf)","İzhar","İklab","İhfa"],answer:0,why:"Nun + ن: idgam-ı misleyn bigunnah — 2 hareke gunnahla okunur."}]},
+
+{cat:"Nun Sâkine & Tenvin Konuları",id:"misleyn",emoji:"🔁",title:"İdgam-ı Misleyn (Aynı Harf)",
+ summary:"<ul><li>Nun-i sâkine + <b>aynı harf</b> (ن ن، م م، ل ل، …).</li><li>Eğer aynı harf <b>ي ر م ل و</b>'dan ise <b>bilâ gunnah</b>; değilse <b>meâl gunnah</b> okunur.</li></ul>",
+ questions:[
+ {q:"Vurgulu bölgede kural?",text:"مِّنَ ٱلْجِنَّةِ وَٱلنَّاسِ ⟪مِّنَ ٱلنَّاسِ⟫",options:["Misleyn bigunnah — ن→ن","Misleyn bilâ gunnah","İzhar","İklab"],answer:0,why:"ن sâkine + ن → misleyn; ن bilâ gunnah grubunda değil → gunnahla okunur."},
+ {q:"Vurgulu kısım gunnahlı mı gunnahsız mı?",text:"مِّن مِّثْلِهِ",options:["Bilâ gunnah — mim→mim, ي ر م ل و grubundan","Meâl gunnah","İzhar","İhfa"],answer:0,why:"Mim sâkine + mim: aynı harf ve bilâ gunnah grubunda → gunnahsız okunur."}]},
+
+{cat:"Nun Sâkine & Tenvin Konuları",id:"iklab",emoji:"🔄",title:"İklab (Dönüşüm)",
+ summary:"<ul><li>Nun-i sâkine/tenvin + <b>ب</b> → nun <b>mîm'e dönüşür</b>.</li><li><b>2 hareke gunnahla</b> okunur (mîm-i sâkine gibi burundan).</li></ul>",
+ questions:[
+ {q:"Vurgulu bölgede uygulanan kural?",text:"وَلَا ⟪مِنۢ بَعْدِ⟫ وَصِيَّةٍ",options:["İklab — nun mîm'e döner","İhfa","İzhar","İdgam bilâ gunnah"],answer:0,why:"Tenvin + ب → iklab; nun mim gibi gunnahla okunur."},
+ {q:"İklabta nun kaç hareke gunnahla okunur?",text:"سَمِيعٌ ⟪بَصِيرٌ⟫",options:["2 hareke","4 hareke","6 hareke","Gunnahsız"],answer:0,why:"İklab = mîm-i sâkine gibi 2 hareke gunnah."}]},
+
+{cat:"Elif-Lam & Diğer Konular",id:"semsiye",emoji:"🌞",title:"İdgam-ı Şemsiye & Kameriye (Lâm-ı Taarif)",
+ summary:"<ul><li>ال (elif-lâm-ı taarif) sonrası gelen harf <b>şemsiye</b> ise lâm okunmaz, harf şeddeli gibi (14 harf).</li><li><b>Kameriye</b> ise lâm <b>izhar edilir</b>, gunnahsız ve şeddesiz (14 harf).</li></ul>",
+ questions:[
+ {q:"Vurgulu ال sonrası hangi tür?",text:"ٱلنَّاسِ",options:["Şemsiye — lâm okunmaz","Kameriye — lâm okunur","Sadece izhar","Kalkale"],answer:0,why:"ن şemsiye harflerindendir → lâm gizlenir (en-Nâs gibi)."},
+ {q:"Vurgulu ال sonrası kural?",text:"ٱلْقَمَرِ",options:["Kameriye — lâm okunur","Şemsiye — lâm gizlenir","İhfa","İklab"],answer:0,why:"ق kameriye harflerindendir → lâm izhar edilir (el-Kamer)."}]},
+
+{cat:"Elif-Lam & Diğer Konular",id:"mim-sakin",emoji:"🤐",title:"Mim-i Sâkin",
+ summary:"<ul><li>Mim-i sâkin + <b>ب</b> → <b>ihfa-i şefevi</b> (dudaklar hafif, 2 hareke gunnah).</li><li>+ <b>م</b> → <b>idgam-i şefevi</b> (aynı harf, 2 hareke gunnah).</li><li><b>Diğer harflerde</b> → <b>izhar-i şefevi</b> (dudak belirgin, gunnah az).</li></ul>",
+ questions:[
+ {q:"Vurgulu mim-i sâkine kuralı?",text:"تَرْمِيهِم ⟪بِحِجَارَةٍ⟫ مِن سِجِّيلٍ",options:["İhfa-i şefevi","İdgam-i şefevi","İzhar-i şefevi","İklab"],answer:0,why:"تَرْمِيهِم kelimesinin sonundaki mim-i sâkine + ب → ihfa-i şefevi: dudak hafif temas, 2 hareke gunnah."},
+ {q:"Vurgulu mim kuralı?",text:"هُمْ ⟪فِيهَا⟫ خَٰلِدُونَ",options:["İzhar-i şefevi","İhfa-i şefevi","İdgam-i şefevi","Kalkale"],answer:0,why:"Mim-i sâkine + ف → izhar-i şefevi: dudak belirgin, gunnah azaltılır."}]},
+
+{cat:"Elif-Lam & Diğer Konular",id:"kalkale",emoji:"🦘",title:"Kalkale",
+ summary:"<ul><li><b>ق ط ب ج د</b> harflerinden biri <b>sâkin</b> (sükunlu/şeddeli sükun) olduğunda harf <b>sıçrayarak/tepkili</b> okunur.</li><li>Şeddeli sükun (aynı kelime) veya vakıf sükun (durma) olabilir.</li></ul>",
+ questions:[
+ {q:"Vurgulu harf kalkaleli midir?",text:"أَحَدٌ — ⟪قُلْ⟫",options:["Evet — د sükunla tepkili okunur","Hayır — kalkale harfi değil","Sadece şeddeliyken","Sadece vakıfta"],answer:0,why:"د kalkale harflerindendir; sâkin olarak tepkili okunur."},
+ {q:"Kalkale harfleri hangileridir?",text:"قُطْبُ جَدٍّ",options:["ق ط ب ج د","ن م و ي ر ل","ء ه ع ح غ خ","ت ث ج د ذ ز"],answer:0,why:"Kalkale harfleri: قُطْبُ جَدٍّ kelimesinde toplandığı gibi."}]},
+
+{cat:"Elif-Lam & Diğer Konular",id:"sekte",emoji:"✋",title:"Sekte",
+ summary:"<ul><li>Nefes almadan <b>kısa durma</b>; çoğu kitaba göre 4 yerde sünnettir (مَرْجَ الْبَحْرَيْنِ ve benzeri yerler).</li><li>Vakıf gibi ama <b>nefes alınmaz</b>, sadece ses kesilir.</li></ul>",
+ questions:[
+ {q:"Sekte nedir?",text:"وَهُوَ ٱلَّذِى ⟪مَرَجَ⟫ الْبَحْرَيْنِ",options:["Nefes almadan kısa ses kesme","Nefes alıp uzun durma","Harf silme","Uzatma çeşidi"],answer:0,why:"Sekte = nefessiz kısa durma; belli yerlerde sünnet kabul edilir."},
+ {q:"Sekte kaç yerde sünnet olarak uygulanır?",text:"مَرْجَ الْبَحْرَيْنِ ⟪يَلْتَقِيَانِ⟫",options:["4 yerde","2 yerde","6 yerde","1 yerde"],answer:0,why:"Çoğu kitaba göre 4 yerde sekte sünnettir."}]},
+
+{cat:"Elif-Lam & Diğer Konular",id:"secde",emoji:"🕌",title:"Secde Ayeti",
+ summary:"<ul><li>Kur'an'da <b>15 yerde</b> tilavet secdesi ayeti vardır.</li><li>Secde ayetini okuyanın ve duyanın secdesi sünnettir.</li></ul>",
+ questions:[
+ {q:"Secde ayeti sayısı kaçtır?",text:"وَلِلَّٰهِ ⟪يَسْجُدُ⟫ مَن فِى ٱلسَّمَٰوَٰتِ",options:["15","4","7","99"],answer:0,why:"Üç kıraat imamına göre 15 yerde secde ayeti vardır."},
+ {q:"Secde ayeti okununca ne yapılır?",text:"إِذَا سَمِعْتُمْ ⟪سَجَدَتْ⟫",options:["Secde sünnet olarak yapılır","Hiçbir şey yapılmaz","Vakıf yapılır","Harf uzatılır"],answer:0,why:"Okuyanın ve duyanın tilavet secdesi yapması sünnettir."}]}
+];
+
+/* ================= DERSLER GÖRÜNÜMÜ ================= */
+let progress=store.get("lessonProgress",{});
+let stats=store.get("activityStats",{correct:0,wrong:0});
+
+function renderHome(){
+    const g=$("#lessonsGrid");g.innerHTML="";
+    const cats=[...new Set(LESSONS.map(l=>l.cat))];
+    cats.forEach(cat=>{
+        const head=document.createElement("h3");
+        head.style.cssText="grid-column:1/-1;font-size:1.05rem;color:var(--text-secondary);margin-top:var(--spacing-sm)";
+        head.textContent=cat;g.appendChild(head);
+        LESSONS.filter(l=>l.cat===cat).forEach(l=>{
+            const done=progress[l.id]&&progress[l.id]>=l.questions.length;
+            const c=document.createElement("div");
+            c.className="lesson-card"+(done?" l-done":"");
+            c.innerHTML='<div class="l-emoji"></div><div class="l-title"></div>'+
+                '<div class="l-cat"></div><div class="l-progress"></div>';
+            c.querySelector(".l-emoji").textContent=l.emoji;
+            c.querySelector(".l-title").textContent=l.title;
+            c.querySelector(".l-cat").textContent=l.questions.length+" soru";
+            c.querySelector(".l-progress").textContent=
+                done?"✅ Tamamlandı":(progress[l.id]?("⏳ "+progress[l.id]+"/"+l.questions.length+" çözüldü"):"▶ Başla");
+            c.onclick=()=>openLesson(l.id);
+            g.appendChild(c);
+        });
+    });
+    updateProgressPanel();
+}
+
+let cur=null,qIdx=0,qCorrect=0,qWrong=0;
+function openLesson(id){
+    cur=LESSONS.find(l=>l.id===id);
+    $("#homeView").classList.add("hidden");
+    $("#lessonPane").classList.add("active");
+    $("#lvTitle").textContent=cur.emoji+" "+cur.title;
+    $("#lvSummary").innerHTML=cur.summary;
+    $("#flipbookLink").href=cur.flip||FLIPBOOK_URL;
+    $("#activityCard").classList.add("hidden");
+    $("#startActivity").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#backHome").addEventListener("click",closeLesson);
+function closeLesson(){
+    $("#lessonPane").classList.remove("active");
+    $("#homeView").classList.remove("hidden");
+    renderHome();
+}
+
+$("#startActivity").addEventListener("click",()=>{
+    qIdx=0;qCorrect=0;qWrong=0;
+    $("#activityCard").classList.remove("hidden");
+    $("#startActivity").classList.add("hidden");
+    $("#actTitle").textContent="✏️ "+cur.title+" — Etkinlik";
+    renderQuestion();
+});
+
+function markedText(t){return t.replace(/⟪/g,'<span class="target">').replace(/⟫/g,'</span>')}
+
+function renderQuestion(){
+    const q=cur.questions[qIdx];
+    $("#qPrompt").textContent=q.q;
+    $("#qAyah").innerHTML=markedText(q.text);
+    $("#qFeedback").className="feedback";$("#qFeedback").textContent="";
+    $("#nextQ").classList.add("hidden");
+    const opts=$("#qOptions");opts.innerHTML="";
+    const order=q.options.map((o,i)=>i).sort(()=>Math.random()-.5);
+    order.forEach(i=>{
+        const b=document.createElement("button");
+        b.className="option-btn";b.textContent=q.options[i];b.dataset.i=String(i);
+        b.addEventListener("click",()=>answer(q,i));
+        opts.appendChild(b);
+    });
+    updateStats();
+}
+function answer(q,chosen){
+    $$("#qOptions .option-btn").forEach(b=>b.disabled=true);
+    const fb=$("#qFeedback");
+    const chosenBtn=$$("#qOptions .option-btn").find(b=>+b.dataset.i===chosen);
+    const rightBtn=$$("#qOptions .option-btn").find(b=>+b.dataset.i===q.answer);
+    if(chosen===q.answer){
+        chosenBtn.classList.add("correct");
+        const sp=$("#qAyah .target");if(sp)sp.classList.add("correct");
+        qCorrect++;stats.correct++;
+        fb.className="feedback success show";fb.textContent="✓ Doğru! "+q.why;
+    }else{
+        chosenBtn.classList.add("wrong");rightBtn.classList.add("correct");
+        const sp=$("#qAyah .target");if(sp)sp.classList.add("wrong");
+        qWrong++;stats.wrong++;
+        fb.className="feedback error show";fb.textContent="✗ Doğru cevap: "+q.options[q.answer]+". "+q.why;
+        addAutoLog(cur.title,"Ders etkinliğinde yanlış");
+    }
+    store.set("activityStats",stats);
+    updateStats();$("#nextQ").classList.remove("hidden");
+}
+function updateStats(){
+    $("#aCorrect").textContent=qCorrect;$("#aWrong").textContent=qWrong;
+    $("#aPos").textContent=(qIdx+1)+"/"+cur.questions.length;
+}
+$("#nextQ").addEventListener("click",()=>{
+    qIdx++;
+    if(qIdx<cur.questions.length)renderQuestion();
+    else finishLesson();
+});
+$("#endActivity").addEventListener("click",finishLesson);
+function finishLesson(){
+    progress[cur.id]=Math.max(progress[cur.id]||0,qIdx);
+    if(qIdx>=cur.questions.length||qCorrect+qWrong>=cur.questions.length)progress[cur.id]=cur.questions.length;
+    store.set("lessonProgress",progress);
+    const fb=$("#qFeedback");
+    const total=qCorrect+qWrong;
+    fb.className="feedback "+(qCorrect>qWrong?"success":"error")+" show";
+    fb.textContent="🏁 Ders tamamlandı — "+qCorrect+" doğru / "+qWrong+" hata ("+
+        (total?Math.round(qCorrect/total*100):0)+"% başarı).";
+    $("#qAyah").innerHTML="";$("#qOptions").innerHTML="";$("#qPrompt").textContent="";
+    $("#nextQ").classList.add("hidden");
+    setTimeout(closeLesson,2600);
+}
+
+
+/* ================= KURAL TANIMA ================= */
+   
+const RULES=["Medd-i tabii","Medd-i farz","İzhar","İdgam (bilâ gunnah)","İdgam (bigunnah)","İklab","İhfa"];
+const RQUESTIONS=[
+ {text:"قُلْ ⟪هُوَ⟫ ٱللَّهُ أَحَدٌ",rule:"Medd-i tabii",
+  hint:"Vav sâkin, öncesinde ötre; sonrasında hamze/şedde yok — doğal, 2 harekelik uzatma."},
+ {text:"إِذَا ⟪جَآءَ⟫ نَصْرُ ٱللَّٰهِ وَٱلْفَتْحُ",rule:"Medd-i farz",
+  hint:"Kelimede elif'ten sonra hamze: 4-5 hareke uzatılır (medd-i vacip)."},
+ {text:"وَلَا ٱلضَّآلِّينَ",rule:"Medd-i farz",
+  hint:"Şeddeli harften (ضّ) önceki elif: 6 hareke uzatılır (medd-i lâzım kelîmî müzekkel)."},
+ {text:"كَانَ ⟪حَقًّا عَلَيْنَا⟫",rule:"İzhar",
+  hint:"Tenvinin ardından ع (ayn) geliyor — izhar harflerindendir: açık okunur, gunnah yoktur."},
+ {text:"بِمَا أُنزِلَ إِلَيْهِم ⟪مِّن رَّبِّهِمْ⟫",rule:"İdgam (bilâ gunnah)",
+  hint:"Nun-u sâkine ardından ر (râ) geliyor: râ'ya yapışır, gunnah YOKTUR."},
+ {text:"فَمَن ⟪يَعْمَلْ⟫ مِثْقَالَ ذَرَّةٍ شَرًّا",rule:"İdgam (bigunnah)",
+  hint:"Nun-u sâkine ardından ي geliyor: idgam bigunnah — 2 hareke gunnahla okunur."},
+ {text:"وَلَا ⟪مِنۢ بَعْدِ⟫ وَصِيَّةٍ",rule:"İklab",
+  hint:"Tenvin/nun-u sâkine ardından ب geliyor: nûn mîm'e dönüşür, gunnahla okunur."},
+ {text:"⟪أَنْتُمْ⟫ فِيهَا خَٰلِدُونَ",rule:"İhfa",
+  hint:"Nun-u sâkine ardından ت (ihfa harfi) geliyor: nûn gizlenir, 2 hareke gunnahla okunur."}
+];
+let rState={idx:0,correct:store.get("rCorrect",0),wrong:store.get("rWrong",0),streak:0};
+let streakBest=store.get("streakBest",0);
+
+function renderMarkedText(text){
+    return text.replace(/⟪/g,'<span class="target">').replace(/⟫/g,'</span>');
+}
+function renderRule(){
+    const q=RQUESTIONS[rState.idx%RQUESTIONS.length];
+    $("#ruleAyah").innerHTML=renderMarkedText(q.text);
+    $("#ruleHint").textContent=q.hint;
+    const fb=$("#ruleFeedback");fb.className="feedback";fb.textContent="";
+    const box=$("#ruleOptions");box.innerHTML="";
+    [...RULES].sort(()=>Math.random()-.5).forEach(r=>{
+        const b=document.createElement("button");
+        b.className="option-btn";b.textContent=r;b.dataset.rule=r;
+        b.addEventListener("click",()=>answerRule(r,q));
+        box.appendChild(b);
+    });
+    updateRuleStats();
+}
+function answerRule(chosen,q){
+    $$("#ruleOptions .option-btn").forEach(b=>b.disabled=true);
+    const fb=$("#ruleFeedback");
+    const targetSpan=$("#ruleAyah .target");
+    const rightBtn=$$("#ruleOptions .option-btn").find(b=>b.dataset.rule===q.rule);
+    if(chosen===q.rule){
+        rightBtn.classList.add("correct");
+        if(targetSpan)targetSpan.classList.add("correct");
+        rState.correct++;rState.streak++;
+        fb.className="feedback success show";fb.textContent="✓ Doğru! Bu kural: "+q.rule;
+    }else{
+        const chosenBtn=$$("#ruleOptions .option-btn").find(b=>b.dataset.rule===chosen);
+        if(chosenBtn)chosenBtn.classList.add("wrong");
+        rightBtn.classList.add("correct");
+        if(targetSpan)targetSpan.classList.add("wrong");
+        rState.wrong++;rState.streak=0;
+        fb.className="feedback error show";fb.textContent="✗ Doğrusu: "+q.rule;
+        addAutoLog(q.rule,"Kural tanıma testinde yanlış");
+    }
+    store.set("rCorrect",rState.correct);store.set("rWrong",rState.wrong);
+    updateRuleStats();checkBadges();
+}
+function updateRuleStats(){
+    $("#rCorrect").textContent=rState.correct;
+    $("#rWrong").textContent=rState.wrong;
+    $("#rStreak").textContent=rState.streak;
+}
+$("#nextRule").addEventListener("click",()=>{rState.idx++;renderRule()});
+renderRule();
+
+/* ================= MAHRAJ ================= */
+const MAKHRAJ={
+ jawf:{name:"Cevf (boşluk)",letters:"ا و ي",desc:"Boşlukta oluşan uzatma sesleri — medd harfleri."},
+ halq:{name:"Halk (boğaz)",letters:"ء ه ع ح غ خ",desc:"Boğazın yakın ve uzak iki bölümünden çıkan 6 harf."},
+ lisan:{name:"Lisan (dil)",letters:"ق ك ج ش ي ض ل ن ر ط د ت ص س ز ظ ذ ث",desc:"En geniş bölge — dilin kökü, ortası, ucu ve kenarları."},
+ shafawi:{name:"Şefevi (dudaklar)",letters:"ف ب م و",desc:"İki dudağın temasıyla çıkan harfler."},
+ khaysum:{name:"Hayşûm (burun)",letters:"Gunnah sesleri",desc:"Sesin burunda titreştiği gunnah bölgesi (ihfa, iklab, idgam bigunnah)."}
+};
+function renderMakhraj(filter){
+    const g=$("#makhrajGrid");g.innerHTML="";
+    Object.entries(MAKHRAJ).forEach(([k,m])=>{
+        if(filter&&k!==filter)return;
+        const c=document.createElement("div");c.className="makhraj-card";
+        c.innerHTML='<div class="letters"></div><div class="region"></div>';
+        c.querySelector(".letters").textContent=m.letters;
+        c.querySelector(".region").textContent=m.name+" — "+m.desc;
+        c.onclick=()=>{$("#zoneInfo").textContent=m.name+": "+m.desc};
+        g.appendChild(c);
+    });
+}
+renderMakhraj();
+$$(".zone.hot").forEach(z=>z.addEventListener("click",()=>{
+    const m=MAKHRAJ[z.dataset.zone];
+    $("#zoneInfo").textContent=m.name+": "+m.desc;
+    renderMakhraj(z.dataset.zone);
+}));
+
+/* ================= MEDD METRONOMU ================= */
+let maddTimer=null,maddStep=0;
+$("#tempo").addEventListener("input",e=>{$("#tempoVal").textContent=e.target.value+" bpm"});
+$("#maddLen").addEventListener("input",e=>{$("#maddLenVal").textContent=e.target.value+" hareke"});
+$("#maddStart").addEventListener("click",()=>{
+    if(maddTimer)return;
+    const bpm=+$("#tempo").value,len=+$("#maddLen").value;
+    const interval=(60/bpm)*1000/2;
+    maddStep=0;
+    maddTimer=setInterval(()=>{
+        maddStep++;
+        const lamp=$("#maddLamp"),disp=$("#maddCount");
+        if(maddStep<=len){
+            lamp.classList.add("on");
+            disp.textContent="•".repeat(maddStep)+" ("+maddStep+"/"+len+" hareke)";
+        }else if(maddStep===len+1){
+            lamp.classList.remove("on");
+            disp.textContent="✔ Kes";
+        }else{
+            clearInterval(maddTimer);maddTimer=null;
+            disp.textContent="—";
+        }
+    },interval);
+});
+$("#maddStop").addEventListener("click",()=>{
+    if(maddTimer){clearInterval(maddTimer);maddTimer=null;}
+    $("#maddLamp").classList.remove("on");
+    $("#maddCount").textContent="—";
+});
+
+/* ================= SESLİ PRATİK ================= */
+const REC_AYAHS=[
+ "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+ "إِنَّا أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+ "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+ "وَٱلْعَصْرِ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ"
+];
+let recIdx=0;
+function renderRecAyah(){$("#recAyah").textContent=REC_AYAHS[recIdx]}
+$("#pickAyah").addEventListener("click",()=>{recIdx=(recIdx+1)%REC_AYAHS.length;renderRecAyah()});
+renderRecAyah();
+
+let mediaStream=null,mediaRecorder=null,chunks=[];
+$("#recStart").addEventListener("click",async()=>{
+    try{
+        mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});
+        chunks=[];
+        mediaRecorder=new MediaRecorder(mediaStream);
+        mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+        mediaRecorder.onstop=()=>{
+            const blob=new Blob(chunks,{type:"audio/webm"});
+            const url=URL.createObjectURL(blob);
+            const player=$("#recPlayback");
+            player.src=url;player.style.display="block";
+            $("#recStatus").textContent="✔ Kayıt hazır — kendi okuyuşunuzu dinleyebilirsiniz.";
+            let dl=$("#recDownload");
+            if(!dl){
+                dl=document.createElement("a");
+                dl.id="recDownload";dl.className="btn btn-outline";dl.style.marginTop="8px";
+                $("#recPlayback").after(dl);
+            }
+            dl.href=url;dl.download="tecvid-kayit.webm";dl.textContent="⬇ Kaydı indir";
+            store.set("recorded",true);
+            checkBadges();
+            mediaStream.getTracks().forEach(t=>t.stop());
+        };
+        mediaRecorder.start();
+        $("#recStatus").textContent="🔴 Kaydediliyor…";
+        $("#recStart").disabled=true;$("#recStop").disabled=false;
+    }catch(err){
+        $("#recStatus").textContent="⚠ Mikrofon izni alınamadı: "+err.message;
+    }
+});
+$("#recStop").addEventListener("click",()=>{
+    if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+        mediaRecorder.stop();
+        $("#recStart").disabled=false;$("#recStop").disabled=true;
+    }
+});
+
+/* ================= ROZETLER & İLERLEME ================= */
+const BADGES=[
+ {id:"first",emoji:"🌱",name:"İlk Adım",test:s=>s.correct>=1},
+ {id:"ten",emoji:"📖",name:"10 Doğru",test:s=>s.correct>=10},
+ {id:"streak",emoji:"🔥",name:"5 Seri",test:s=>s.streakBest>=5},
+ {id:"fifty",emoji:"⭐",name:"50 Doğru",test:s=>s.correct>=50},
+ {id:"lesson",emoji:"🎓",name:"Ders Bitiren",test:s=>s.lessonsDone>=1},
+ {id:"recorder",emoji:"🎙️",name:"Kayıt Yapan",test:s=>store.get("recorded",false)}
+];
+function updateProgressPanel(){
+    const lessonsDone=Object.keys(progress)
+        .filter(id=>{const l=LESSONS.find(x=>x.id===id);return l&&progress[id]>=l.questions.length}).length;
+    $("#pLessons").textContent=lessonsDone;
+    const tot=stats.correct+stats.wrong;
+    $("#pTotal").textContent=stats.correct;
+    $("#progressFill").style.width=(tot?Math.round(stats.correct/tot*100):0)+"%";
+    const earned=store.get("badges",[]);
+    $("#pBadges").textContent=earned.length+"/"+BADGES.length;
+    const grid=$("#badgesGrid");grid.innerHTML="";
+    BADGES.forEach(b=>{
+        const el=document.createElement("div");
+        el.className="badge-item"+(earned.includes(b.id)?" earned":"");
+        el.innerHTML='<div class="emoji"></div><div class="name"></div>';
+        el.querySelector(".emoji").textContent=b.emoji;
+        el.querySelector(".name").textContent=b.name;
+        grid.appendChild(el);
+    });
+}
+function checkBadges(){
+    if(rState.streak>streakBest){streakBest=rState.streak;store.set("streakBest",streakBest)}
+    const lessonsDone=Object.keys(progress)
+        .filter(id=>{const l=LESSONS.find(x=>x.id===id);return l&&progress[id]>=l.questions.length}).length;
+    const s={correct:stats.correct,wrong:stats.wrong,streakBest:streakBest,lessonsDone:lessonsDone};
+    const earned=BADGES.filter(b=>b.test(s)).map(b=>b.id);
+    store.set("badges",earned);
+    updateProgressPanel();
+}
+checkBadges();
+    renderHome();
+</script>
+</body>
+</html>
