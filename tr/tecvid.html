@@ -40,7 +40,7 @@
         });
       }
     </script>
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 
 :root{--primary-color:#A06872;--primary-dark:#8E5A65;--primary-light:#CC8E98;--bg-color:#FFF9F9;--card-bg:#FFFFFF;--card-secondary:#FDF5F5;--text-primary:#4E342E;--text-secondary:#8D6E63;--text-muted:#A89080;--border-color:#F0E6E6;--note-bg:#FFF0F5;--error-bg:#FFE6E6;--error-color:#D32F2F;--success-bg:#E8F5E9;--success-color:#388E3C;--shadow-md:0 4px 15px rgba(183,110,121,.15);--shadow-lg:0 8px 25px rgba(183,110,121,.2);--radius-sm:8px;--radius-md:16px;--radius-lg:20px;--spacing-xs:.5rem;--spacing-sm:1rem;--spacing-md:1.5rem;--spacing-lg:2rem;--transition-base:.3s ease}
@@ -52,6 +52,7 @@ body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg-color);color:
 .app-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.2rem);background:linear-gradient(90deg,var(--primary-color),var(--primary-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .theme-toggle{background:transparent;border:2px solid var(--border-color);color:var(--text-primary);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition-base)}
 .theme-toggle:hover{background:var(--note-bg);border-color:var(--primary-color)}
+.theme-toggle i{font-size:1.05rem}
 .card{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);border:1px solid var(--border-color);padding:var(--spacing-md);margin-bottom:var(--spacing-md)}
 .card h2{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--primary-color);margin-bottom:var(--spacing-sm)}
 .section-description{text-align:center;max-width:720px;margin:0 auto 24px;color:var(--text-secondary)}
@@ -142,7 +143,7 @@ footer{border-top:1px solid var(--border-color);margin-top:var(--spacing-lg);pad
 <div class="app">
 <header class="app-header">
     <h1>✿ Tecvid Dersliği &amp; Atölyesi</h1>
-    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">🌙</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir"><i class="fa-solid fa-moon"></i></button>
 </header>
 
 <div class="tab-controls" role="tablist">
@@ -333,7 +334,10 @@ const store={
 /* ---------- TEMA ---------- */
 const savedTheme=store.get("theme",null)||localStorage.getItem("theme");
 if(savedTheme==="dark")document.documentElement.setAttribute("data-theme","dark");
-function syncThemeIcon(){$("#themeToggle").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"☀️":"🌙"}
+function syncThemeIcon(){
+    const dark=document.documentElement.getAttribute("data-theme")==="dark";
+    $("#themeToggle").innerHTML=dark?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+}
 syncThemeIcon();
 $("#themeToggle").addEventListener("click",()=>{
     const dark=document.documentElement.getAttribute("data-theme")==="dark";
