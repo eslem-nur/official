@@ -50,6 +50,7 @@ body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg-color);color:
 .app{max-width:1050px;margin:0 auto;padding:var(--spacing-md)}
 .app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--spacing-sm);margin-bottom:var(--spacing-md)}
 .app-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.2rem);background:linear-gradient(90deg,var(--primary-color),var(--primary-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.header-actions{display:flex;align-items:center;gap:var(--spacing-xs);flex-shrink:0}
 .theme-toggle{background:transparent;border:2px solid var(--border-color);color:var(--text-primary);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition-base)}
 .theme-toggle:hover{background:var(--note-bg);border-color:var(--primary-color)}
 .theme-toggle i{font-size:1.05rem}
@@ -143,8 +144,10 @@ footer{border-top:1px solid var(--border-color);margin-top:var(--spacing-lg);pad
 <div class="app">
 <header class="app-header">
     <h1>✿ Tecvid Dersliği &amp; Atölyesi</h1>
-    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir"><i class="fa-solid fa-moon"></i></button>
-    <a href="../portal.html" class="theme-toggle portal-nav-btn" aria-label="Portal" title="Portal"><i class="fas fa-user" aria-hidden="true"></i></a>
+    <div class="header-actions">
+        <a href="../portal.html" class="theme-toggle portal-nav-btn" aria-label="Portal" title="Portal"><i class="fas fa-user" aria-hidden="true"></i></a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir"><i class="fa-solid fa-moon"></i></button>
+    </div>
 </header>
 
 <div class="tab-controls" role="tablist">
