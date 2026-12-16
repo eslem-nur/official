@@ -389,11 +389,15 @@ $("#logClear").addEventListener("click",()=>{logs=[];store.set("logs",logs);rend
 /* ================= DERS VERİSİ ================= */
 const LESSONS=[
 {cat:"Medd (Uzatma) Konuları",id:"tabii",emoji:"🟢",title:"Medd-i Tabii (Asli Med)",
- summary:"<ul><li>Med harfleri: <b>elif (ا)</b> — öncesinde fetha; <b>vav sâkin (و)</b> — öncesinde ötre; <b>ya sâkin (ي)</b> — öncesinde üstre.</li><li>Sonrasında ne hamze ne şedde/sükun vardır.</li><li><b>2 hareke</b> okunur; uzatma azaltılırsa/çoğaltılırsa hata olur.</li></ul>",
+ summary:"<ul><li>Med harfleri: <b>elif (ا)</b> — öncesinde fetha; <b>vav sâkin (وْ)</b> — öncesinde ötre; <b>ya sâkin (يْ)</b> — öncesinde esre.</li><li>Sonrasında hemze veya sükûn yoksa medd-i tabii olur ve <b>2 hareke</b> okunur.</li><li>Eksiltmek de artırmak da caiz değildir.</li></ul>",
  questions:[
- {q:"Vurgulu uzatma kaç harekedir ve nedir?",text:"قُلْ ⟪هُوَ⟫ ٱللَّهُ أَحَدٌ",options:["2 hareke — Medd-i tabii","4 hareke — Medd-i munfasıl","6 hareke — Medd-i lâzım","4 hareke — Medd-i lîn"],answer:0,why:"Vav sâkin öncesinde ötre var; hamze/şedde yok → 2 hareke tabii med."},
- {q:"Vurgulu harfin uzatma miktarı nedir?",text:"يَقُولُونَ ⟪فِي⟫ عَامٍ",options:["2 hareke","4-5 hareke","6 hareke","Uzatılmaz"],answer:0,why:"Ya sâkin + üstre, sonrasında hamze yok → medd-i tabii, 2 hareke."}]},
-
+ {q:"Vurgulu uzatma kaç harekedir ve nedir?",text:"قُلْ ⟪هُوَ⟫ ٱللَّهُ أَحَدٌ",
+  options:["2 hareke — Medd-i tabii","4-5 hareke — Medd-i munfasıl","6 hareke — Medd-i lâzım","2-4-6 hareke — Medd-i ârız"],
+  answer:0,why:"Vav sâkin, öncesinde ötre; sonrasında hemze/sükûn yok → medd-i tabii, 2 hareke."},
+ {q:"Vurgulu med harfi hangisidir ve kaç hareke okunur?",text:"وَإِنَّ ⟪فِي⟫ ذَٰلِكَ لَآيَٰتٍ لِّكُلِّ صَبَّارٍ شَكُورٍ",
+  options:["Ya sâkin — 2 hareke (tabii)","Elif — 4-5 hareke (muttasıl)","Vav — 6 hareke (lâzım)","Uzatılmaz"],
+  answer:0,why:"Ya sâkin, öncesinde esre; sonrasında hemze/sükûn yok → medd-i tabii, 2 hareke."}]},
+    
 {cat:"Medd (Uzatma) Konuları",id:"muttasil",emoji:"🔗",title:"Medd-i Muttasıl",
  summary:"<ul><li>Bir kelime içinde <b>med harfinden hemen sonra hemze</b> gelir (aynı kelimede, bitişik).</li><li><b>4-5 hareke</b> uzatılır; uzatması <b>vacip</b>tir, hızlı okuyuşta en az <b>2 elif</b> miktarı uzatılır.</li></ul>",
  questions:[
