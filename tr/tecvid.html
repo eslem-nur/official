@@ -619,13 +619,13 @@ function finishLesson(){
 const RULES=["Medd-i tabii","Medd-i farz","İzhar","İdgam (bilâ gunnah)","İdgam (bigunnah)","İklab","İhfa"];
 const RQUESTIONS=[
  {text:"مَٰلِكِ يَوْمِ ⟪ٱلدِّينِ⟫",rule:"Medd-i tabii",
-  hint:"Esreden sonra ya sâkin geliyor; sonrasında hemze/sükûn yok — elif miktarı (2 hareke) uzatılır: medd-i tabii."},
+  hint:"Esreden sonra ya sâkin geliyor; sonrasında hemze/sükûn yok — elif miktarı (2 hareke) uzatılır"},
  {text:"إِذَا ⟪جَآءَ⟫ نَصْرُ ٱللَّٰهِ وَٱلْفَتْحُ",rule:"Medd-i farz",
-  hint:"Kelimede elif'ten sonra hamze: 4-5 hareke uzatılır (medd-i vacip)."},
+  hint:"Kelimede elif'ten sonra hamze: 4-5 hareke uzatılır"},
  {text:"وَلَا ٱلضَّآلِّينَ",rule:"Medd-i farz",
   hint:"Şeddeli harften (ضّ) önceki elif: 6 hareke uzatılır (medd-i lâzım kelime-i müsakkale / şeddeli)."},
  {text:"كَانَ ⟪حَقًّا عَلَيْنَا⟫",rule:"İzhar",
-  hint:"Tenvinin ardından ع (ayn) geliyor — izhar harflerindendir: açık okunur, gunnah yoktur."},
+  hint:"Tenvinin ardından ع (ayn) geliyor: açık okunur, gunnah yoktur."},
  {text:"بِمَا أُنزِلَ إِلَيْهِم ⟪مِّن رَّبِّهِمْ⟫",rule:"İdgam (bilâ gunnah)",
   hint:"Nun-u sâkine ardından ر (râ) geliyor: râ'ya yapışır, gunnah YOKTUR."},
  {text:"فَمَن ⟪يَعْمَلْ⟫ مِثْقَالَ ذَرَّةٍ شَرًّا",rule:"İdgam (bigunnah)",
@@ -633,7 +633,7 @@ const RQUESTIONS=[
  {text:"وَلَا ⟪مِنۢ بَعْدِ⟫ وَصِيَّةٍ",rule:"İklab",
   hint:"Tenvin/nun-u sâkine ardından ب geliyor: nûn mîm'e dönüşür, gunnahla okunur."},
  {text:"⟪أَنْتُمْ⟫ فِيهَا خَٰلِدُونَ",rule:"İhfa",
-  hint:"Nun-u sâkine ardından ت (ihfa harfi) geliyor: nûn gizlenir, 2 hareke gunnahla okunur."}
+  hint:"Nun-u sâkine ardından ت geliyor: nûn gizlenir, 2 hareke gunnahla okunur."}
 ];
 let rState={idx:0,correct:store.get("rCorrect",0),wrong:store.get("rWrong",0),streak:0};
 let streakBest=store.get("streakBest",0);
