@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Digital Pet Game</title>
 
@@ -9,26 +9,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..900&display=swap" rel="stylesheet">
 
-        <link rel="stylesheet" href="pet-game.css" />
+    <link rel="stylesheet" href="pet-game.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.5/babel.min.js"></script>
-    <script
-      data-plugins="transform-modules-umd"
-      type="text/babel"
-      src="pet-game.tsx"
-    ></script>
   </head>
   <body>
     <div id="root"></div>
-    <script
-      data-plugins="transform-modules-umd"
-      type="text/babel"
-      data-presets="react"
-      data-type="module"
-    >
-      import { PetGame } from './pet-game.tsx';
-      ReactDOM.createRoot(document.getElementById('root')).render(<PetGame />);
+
+    <script type="text/babel" data-presets="react" src="pet-game.jsx"></script>
+    <script type="text/babel" data-presets="react">
+      ReactDOM.createRoot(document.getElementById("root")).render(<PetGame />);
     </script>
   </body>
 </html>
