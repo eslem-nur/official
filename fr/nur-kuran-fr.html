@@ -30,7 +30,6 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          // Supprimer le point de tête (.sw.js), utiliser seulement sw.js
           navigator.serviceWorker.register('/official/PWA/js-files/sw4.js', { scope: '/official/' })
             .then(reg => console.log('Service Worker enregistré avec succès!', reg.scope))
             .catch(err => console.log('Enregistrement du Service Worker échoué:', err));
