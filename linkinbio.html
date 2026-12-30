@@ -326,12 +326,12 @@ body[dir="rtl"] .link:hover .go{transform:scaleX(-1) translateX(4px)}
       <span class="txt"><b data-i18n="l5t">Tefsir Grubu</b><span data-i18n="l5s">Tefsir okuma notlarım</span></span>
 
     </a>
--->
+
     <a class="link" href="https://upscrolled.com/@ilmandcode_official" target="_blank" rel="noopener noreferrer">
       <span class="ico"><i class="fa-solid fa-hand-point-up" aria-hidden="true"></i></span>
       <span class="txt"><b data-i18n="l6t">UpScrolled Hesabım</b><span data-i18n="l6s">Sosyal media gönderilerim</span></span>
     </a> 
-
+-->
     <a class="link" href="https://eslem-nur.github.io/Business-Card/index.html" data-site="VC" target="_blank" rel="noopener noreferrer">
       <span class="ico"><i class="fas fa-address-card" aria-hidden="true"></i></span>
       <span class="txt"><b data-i18n="l7t">Dijital Kartvizitim</b><span data-i18n="l7s">Business-Card</span></span>
@@ -346,6 +346,7 @@ body[dir="rtl"] .link:hover .go{transform:scaleX(-1) translateX(4px)}
 
   <!-- SOSYAL -->
   <div class="socials">
+    <a href="https://upscrolled.com/@ilmandcode_official" target="_blank" rel="noopener noreferrer" title="UpScrolled" aria-label="UpScrolled"><i class="fa-solid fa-hand-point-up" aria-hidden="true"></i></a>
     <a href="https://www.pinterest.com/ilmandcode_official/" target="_blank" rel="noopener noreferrer" title="Pinterest" aria-label="Pinterest"><i class="fa-brands fa-pinterest" aria-hidden="true"></i></a>
     <a href="https://www.instagram.com/ilmandcode_official" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
     <a href="https://github.com/eslem-nur" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
@@ -356,7 +357,7 @@ body[dir="rtl"] .link:hover .go{transform:scaleX(-1) translateX(4px)}
   <footer class="foot">
     <span class="fa-arabic">رَبِّ زِدْنَا عِلْمًا</span>
     © <span id="y">2026</span> Eslem Nur Çetin •
-    <a href="#" onclick="return false" data-i18n="fPortfolio">Kişisel Portfolyo</a>
+    <a href="index.html" data-site="portfolio" target="_blank" rel="noopener noreferrer" data-i18n="fPortfolio">Kişisel Portfolyo</a>
   </footer>
 
 </div>
@@ -366,11 +367,11 @@ body[dir="rtl"] .link:hover .go{transform:scaleX(-1) translateX(4px)}
 const VC_BASE = 'https://eslem-nur.github.io/Business-Card/';
 
 const SITE_URLS = {
-  tr:{ home:'https://eslem-nur.github.io/ilmandcode', projects:'index.html#projects', portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'index.html#shop', VC: VC_BASE+'index.html', services:'hizmet/index.html' },
-  en:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'en.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'en.html#shop',    VC: VC_BASE+'en.html',    services:'hizmet/en.html' },
-  de:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'de.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'de.html#shop',    VC: VC_BASE+'de.html',    services:'hizmet/de.html' },
-  ar:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'ar.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'ar.html#shop',    VC: VC_BASE+'ar.html',    services:'hizmet/ar.html' },
-  fr:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'fr.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'fr.html#shop',    VC: VC_BASE+'fr.html',    services:'hizmet/fr.html' }
+  tr:{ home:'https://eslem-nur.github.io/ilmandcode', projects:'index.html#projects', portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'index.html#shop', VC: VC_BASE+'index.html', services:'hizmet/index.html', portfolio:'index.html'},
+  en:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'en.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'en.html#shop',    VC: VC_BASE+'en.html',    services:'hizmet/en.html', portfolio:'en.html'},
+  de:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'de.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'de.html#shop',    VC: VC_BASE+'de.html',    services:'hizmet/de.html', portfolio:'de.html'},
+  ar:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'ar.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'ar.html#shop',    VC: VC_BASE+'ar.html',    services:'hizmet/ar.html', portfolio:'ar.html'},
+  fr:{ home:'https://eslem-nur.github.io/ilmandcode',    projects:'fr.html#projects',    portal:'https://eslem-nur.github.io/ilmandcode/portal.html', shop:'fr.html#shop',    VC: VC_BASE+'fr.html',    services:'hizmet/fr.html', portfolio:'fr.html'}
 };
     
 function applySiteUrls(){
