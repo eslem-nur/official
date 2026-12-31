@@ -246,12 +246,14 @@ body[dir="rtl"] .link:hover .go{transform:scaleX(-1) translateX(4px)}
   text-decoration:none;box-shadow:var(--shadow);transition:var(--transition);
 }
 .socials a:hover{color:#fff;background:var(--primary-color);border-color:var(--primary-color);transform:translateY(-4px)}
-
+.link:nth-child(9){animation-delay:.45s}
+    
 /* Footer */
 .foot{text-align:center;color:var(--muted);font-size:.8rem}
 .foot .fa-arabic{font-family:'Scheherazade New',serif;font-size:1.3rem;color:var(--primary-light);display:block;margin-bottom:6px;direction:ltr}
 .foot a{color:var(--primary-color);text-decoration:none}
 .foot a:hover{text-decoration:underline}
+
 </style>
 </head>
 <body>
@@ -301,6 +303,11 @@ body[dir="rtl"] .link:hover .go{transform:scaleX(-1) translateX(4px)}
       <span class="ico"><i class="fas fa-house" aria-hidden="true"></i></span>
       <span class="txt"><b data-i18n="l1t">Websitem</b><span data-i18n="l1s">eslem-nur.github.io/ilmandcode</span></span>
 
+    </a>
+
+    <a class="link" data-site="portfolio" href="index.html" target="_blank" rel="noopener noreferrer">
+      <span class="ico"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+      <span class="txt"><b data-i18n="l9t">Portfolyom</b><span data-i18n="l9s">Kişisel portfolyo sitem</span></span>
     </a>
 
     <a class="link" href="index.html#projects" data-site="projects" target="_blank" rel="noopener noreferrer">
@@ -398,6 +405,7 @@ tr:{
   l6t:'UpScrolled Hesabım',l6s:'Sosyal media gönderilerim',
   l7t:'Dijital Kartvizitim',l7s:'Business-Card',
   l8t:'Hizmetlerim',l8s:'Web tasarım, grafik & çeviri',
+  l9t:'Portfolyom', l9s:'Kişisel portfolyo sitem',
   fPortfolio:'Kişisel Portfolyo',docTitle:'Eslem Nur Çetin • Tüm Bağlantılar',
   themeAria:'Temayı Değiştir',langAria:'Dili Değiştir'
 },
@@ -412,6 +420,7 @@ en:{
   l6t: 'My UpScrolled Account',l6s: 'My social media posts',
   l7t:'Digital Business Card',l7s:'Business-Card',
   l8t:'My Services',l8s:'Web design, graphics & translation',
+  l9t:'My Portfolio', l9s:'My personal portfolio site',
   fPortfolio:'Personal Portfolio',docTitle:'Eslem Nur Çetin • All Links',
   themeAria:'Toggle theme',langAria:'Change language'
 },
@@ -426,6 +435,7 @@ de:{
   l6t: 'Mein UpScrolled-Konto',l6s: 'Meine Social-Media-Beiträge',
   l7t:'Digitale Visitenkarte',l7s:'Business-Card',
   l8t:'Meine Dienstleistungen',l8s:'Webdesign, Grafik & Übersetzung',
+  l9t:'Mein Portfolio', l9s:'Meine persönliche Portfolio-Website',
   fPortfolio:'Persönliches Portfolio',docTitle:'Eslem Nur Çetin • Alle Links',
   themeAria:'Design wechseln',langAria:'Sprache ändern'
 },
@@ -440,6 +450,7 @@ ar:{
   l6t: 'حسابي في UpScrolled',l6s: 'منشوراتي على وسائل التواصل الاجتماعي',
   l7t:'بطاقتي الرقمية',l7s:'Business-Card',
   l8t:'خدماتي',l8s:'تصميم الويب والجرافيك والترجمة',
+  l9t:'أعمالي', l9s:'موقع أعمالي الشخصي',
   fPortfolio:'البورتفوليو الشخصي',docTitle:'Eslem Nur Çetin • جميع الروابط',
   themeAria:'تغيير المظهر',langAria:'تغيير اللغة'
 },
@@ -454,6 +465,7 @@ fr:{
   l6t: 'Mon compte UpScrolled',l6s: 'Mes publications sur les réseaux sociaux',
   l7t:'Ma carte de visite',l7s:'Business-Card',
   l8t:'Mes services',l8s:'Web design, graphisme & traduction',
+  l9t:'Mon portfolio', l9s:'Mon site portfolio personnel',
   fPortfolio:'Portfolio personnel',docTitle:'Eslem Nur Çetin • Tous les liens',
   themeAria:'Changer le thème',langAria:'Changer de langue'
 }};
